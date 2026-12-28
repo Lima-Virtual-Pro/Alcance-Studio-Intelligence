@@ -19,12 +19,12 @@ test('scripts inline mantêm sintaxe JavaScript válida', () => {
   new Script(commercialSource);
 });
 
-test('versão 5.6.1 e módulo comercial estão identificados', () => {
-  assert.match(html, /5\.6\.1/);
+test('versão 5.6.2 e módulo comercial estão identificados', () => {
+  assert.match(html, /5\.6\.2/);
   assert.match(html, /alcance-commercial-workspace\.js/);
   assert.match(html, /Workspace comercial/);
   assert.match(html, /id="main-account-entry"/);
-  assert.match(html, /\.\/config\.js\?v=5\.6\.1/);
+  assert.match(html, /\.\/config\.js\?v=5\.6\.2/);
   assert.match(html, /window\.APP_CONFIG\?\.SUPABASE_URL/);
   assert.match(html, /id="auth-google"/);
 });

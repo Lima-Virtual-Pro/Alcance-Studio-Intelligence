@@ -1,4 +1,4 @@
-# Alcance Studio Intelligence 5.6.1
+# Alcance Studio Intelligence 5.6.2
 
 Plataforma independente para análise de produtos e materiais, preparação de campanhas, organização editorial e acompanhamento de resultados informados pelo usuário.
 

@@ -1,3 +1,9 @@
+## 5.6.2 — Botão da arte no celular e erro de envio em linguagem simples
+
+- Botões com rótulo longo quebram o texto em telas estreitas; "Preparar imagem para publicação (sem publicar)" não fica mais cortado à direita.
+- Falha de rede ao falar com o servidor de publicação mostra mensagem simples com o próximo passo (baixar o JPEG e publicar manualmente ou tentar de novo), sem o erro técnico cru.
+- Sem alteração de schema, RLS, contador, conteúdo ou publicação automática (segue indisponível nesta versão).
+
 ## 5.6.1 — Correção de rolagem horizontal no celular
 
 - Barra superior reorganizada em telas estreitas: botão de conta, nome e avatar cabem na largura do aparelho; o selo de sessão, que repetia o texto do botão, sai da barra no celular.
