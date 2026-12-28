@@ -1,6 +1,6 @@
 {
-  "name": "Alcance Studio Inteligence 5.4.3",
-  "short_name": "Alcance Studio Inteligence",
+  "name": "Alcance Studio Intelligence 5.5.0",
+  "short_name": "Alcance Studio Intelligence",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#101c31",

@@ -1,3 +1,12 @@
+## 5.5.0 — Lote 1 comercial: piloto assistido, legais finais e contador
+
+- Grafia corrigida para Alcance Studio Intelligence em todas as superfícies.
+- Termos de Uso e Política de Privacidade únicos e finais (versão 5.5.0, 27/12/2026), com contato e suporte em contato@limavirtual.com.br; endereços antigos redirecionam para os documentos vigentes.
+- Página do piloto assistido (`piloto.html`): R$ 497,00 por 30 dias com implantação acompanhada e garantia de 7 dias, sem promessa de alcance e sem publicação automática nesta versão.
+- Interface em linguagem simples: removido o formulário de configuração técnica da conta e os termos internos das telas; suporte visível em Configurações e no rodapé.
+- API: origem oficial `https://alcancestudio.limavirtual.com.br` incluída no CORS (vale após o deploy no Render).
+- Contador de acessos próprio no rodapé, no máximo uma vez por sessão do navegador, sem IP nem cookie; a contagem começa após a execução manual de `supabase/alcance-contador.sql` — até lá, o rodapé informa que o contador está em ativação.
+
 ## 5.4.3 — Unificação dos motores e versão única
 
 - Unificada a versão de referência em frontend, módulo de inteligência, biblioteca editorial, workspace comercial, API e PWA.

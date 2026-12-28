@@ -1,4 +1,4 @@
-const CACHE_NAME = "alcance-studio-inteligence-5.4.3-authsync";
+const CACHE_NAME = "alcance-studio-intelligence-5.5.0";
 const CORE = [
   "./",
   "./index.html",
@@ -12,8 +12,7 @@ const CORE = [
   "./modules/inteligencia/index.html",
   "./modules/inteligencia/config.js",
   "./modules/inteligencia/manifest.webmanifest",
-  "./modules/inteligencia/privacidade.html",
-  "./modules/inteligencia/termos.html"
+  "./piloto.html"
 ];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
