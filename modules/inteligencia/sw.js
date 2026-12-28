@@ -1,11 +1,9 @@
-const CACHE = "alcance-studio-static-5.4.3-authsync";
+const CACHE = "alcance-studio-modulo-5.5.0";
 const ASSETS = [
   "./",
-  "./Alcance Studio-Android.html",
+  "./index.html",
   "./config.js",
   "./manifest.webmanifest",
-  "./termos.html",
-  "./privacidade.html",
   "./styles.css",
   "./alcance-studio-marca.png",
   "./alcance-studio-icon-512.png"
@@ -26,5 +24,5 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
     }
     return response;
-  }).catch(() => caches.match("./Alcance Studio-Android.html"))));
+  }).catch(() => caches.match("./index.html"))));
 });
