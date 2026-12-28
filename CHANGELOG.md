@@ -1,3 +1,9 @@
+## 5.6.0 — Lote 2: isolamento e segurança
+
+- Schema e políticas de isolamento por usuário versionados em `supabase/` (com verificação somente leitura antes de aplicar) e botão "Excluir minha conta e dados".
+- API com limite de requisições por IP e cabeçalhos de segurança; contrato das Edge Functions e roteiro de teste A/B documentados.
+- CSP nas páginas principais e biblioteca de nuvem com versão fixada.
+
 ## 5.5.0 — Lote 1 comercial: piloto assistido, legais finais e contador
 
 - Grafia corrigida para Alcance Studio Intelligence em todas as superfícies.

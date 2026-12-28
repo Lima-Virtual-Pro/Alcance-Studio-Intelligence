@@ -1,4 +1,4 @@
-# Alcance Studio Intelligence 5.5.0
+# Alcance Studio Intelligence 5.6.0
 
 Plataforma independente para análise de produtos e materiais, preparação de campanhas, organização editorial e acompanhamento de resultados informados pelo usuário.
 
@@ -8,7 +8,7 @@ Plataforma independente para análise de produtos e materiais, preparação de c
 - `modules/inteligencia/`: módulo de inteligência e campanhas multicanal.
 - `backend/marketing-intelligence/api/`: API Python/FastAPI para análise de URL e ZIP, tracking e métricas.
 - `render.yaml`: Blueprint do serviço de inteligência no Render.
-- `termos-de-uso.html` e `politica-de-privacidade.html`: documentos legais vigentes (versão 5.5.0). `termos.html` e `privacidade.html` apenas redirecionam para eles.
+- `termos-de-uso.html` e `politica-de-privacidade.html`: documentos legais vigentes (versão 5.6.0). `termos.html` e `privacidade.html` apenas redirecionam para eles.
 - `piloto.html`: página de apresentação do piloto assistido.
 - `supabase/alcance-contador.sql`: SQL de ativação do contador de acessos (executar manualmente no painel; sem ele, o rodapé mostra "contador em ativação").
 
@@ -23,7 +23,7 @@ Endpoints principais:
 - `GET /metrics/{campaign_id}`: agrega eventos registrados.
 - `POST /webhooks/conversion`: recebe conversões com cabeçalho `X-Webhook-Secret`.
 
-A análise da versão 5.5.0 combina extração de texto, classificação, sinais comerciais, evidências, inferências e pendências. Não utiliza um modelo generativo externo nesta API e não deve ser apresentada como validação independente do produto. O usuário deve revisar os resultados.
+A análise da versão 5.6.0 combina extração de texto, classificação, sinais comerciais, evidências, inferências e pendências. Não utiliza um modelo generativo externo nesta API e não deve ser apresentada como validação independente do produto. O usuário deve revisar os resultados.
 
 ## Configuração
 
