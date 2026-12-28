@@ -78,7 +78,21 @@ def test_zip_rejects_invalid_payload():
     assert exc.value.status_code == 400
 
 
-def test_health_reports_543():
+def test_health_reports_550():
     result = analyzer.health()
     assert result["status"] == "ok"
-    assert result["version"] == "5.4.3"
+    assert result["version"] == "5.5.0"
+
+
+def test_cors_allows_official_domain():
+    from fastapi.testclient import TestClient
+
+    client = TestClient(analyzer.app)
+    response = client.get(
+        "/health", headers={"Origin": "https://alcancestudio.limavirtual.com.br"}
+    )
+    assert response.status_code == 200
+    assert (
+        response.headers.get("access-control-allow-origin")
+        == "https://alcancestudio.limavirtual.com.br"
+    )
