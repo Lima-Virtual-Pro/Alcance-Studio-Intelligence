@@ -81,7 +81,7 @@ def test_zip_rejects_invalid_payload():
 def test_health_reports_550():
     result = analyzer.health()
     assert result["status"] == "ok"
-    assert result["version"] == "5.5.0"
+    assert result["version"] == "5.6.0"
 
 
 def test_cors_allows_official_domain():
@@ -96,3 +96,25 @@ def test_cors_allows_official_domain():
         response.headers.get("access-control-allow-origin")
         == "https://alcancestudio.limavirtual.com.br"
     )
+
+
+class _FakeClient:
+    host = "203.0.113.10"
+
+
+class _FakeRequest:
+    headers: dict = {}
+    client = _FakeClient()
+
+
+def test_rate_limit_blocks_after_limit():
+    analyzer._rate_hits.clear()
+    req = _FakeRequest()
+    limit, _window = analyzer._RATE_LIMITS["analyze"]
+    for _ in range(limit):
+        analyzer.enforce_rate_limit(req, "analyze")
+    with pytest.raises(HTTPException) as exc:
+        analyzer.enforce_rate_limit(req, "analyze")
+    assert exc.value.status_code == 429
+    # Outro bucket não é afetado pelo limite do primeiro.
+    analyzer.enforce_rate_limit(req, "metrics")

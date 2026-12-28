@@ -19,12 +19,12 @@ test('scripts inline mantêm sintaxe JavaScript válida', () => {
   new Script(commercialSource);
 });
 
-test('versão 5.5.0 e módulo comercial estão identificados', () => {
-  assert.match(html, /5\.5\.0/);
+test('versão 5.6.0 e módulo comercial estão identificados', () => {
+  assert.match(html, /5\.6\.0/);
   assert.match(html, /alcance-commercial-workspace\.js/);
   assert.match(html, /Workspace comercial/);
   assert.match(html, /id="main-account-entry"/);
-  assert.match(html, /\.\/config\.js\?v=5\.5\.0/);
+  assert.match(html, /\.\/config\.js\?v=5\.6\.0/);
   assert.match(html, /window\.APP_CONFIG\?\.SUPABASE_URL/);
   assert.match(html, /id="auth-google"/);
 });
@@ -103,4 +103,14 @@ test('OAuth Google usa PKCE com Web Crypto e troca do authorization code', () =>
   assert.match(html, /grant_type=pkce/);
   assert.match(html, /code_verifier/);
   assert.match(html, /code_challenge_method/);
+});
+
+test('lote 2: CSP, exclusão de dados e biblioteca de nuvem fixada', () => {
+  assert.match(html, /Content-Security-Policy/);
+  assert.match(html, /id="delete-my-data"/);
+  assert.match(html, /alcance_delete_my_data/);
+  const moduleHtml = readFileSync(new URL('../modules/inteligencia/index.html', import.meta.url), 'utf8');
+  assert.match(moduleHtml, /Content-Security-Policy/);
+  assert.match(moduleHtml, /@supabase\/supabase-js@2\.121\.0\//);
+  assert.doesNotMatch(moduleHtml, /@supabase\/supabase-js@2\//);
 });
