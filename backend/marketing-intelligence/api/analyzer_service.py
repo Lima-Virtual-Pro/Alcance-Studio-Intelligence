@@ -1,17 +1,55 @@
-"""API do Alcance Studio Intelligence 5.5.0 para análise de sites e arquivos ZIP.
+"""API do Alcance Studio Intelligence 5.6.0 para análise de sites e arquivos ZIP.
 Não executa código recebido nem extrai arquivos para o sistema de arquivos.
 """
 from __future__ import annotations
-import io, ipaddress, json, re, socket, zipfile
+import io, ipaddress, json, re, socket, time, zipfile
 from html import unescape
 from urllib.parse import urlparse
-from fastapi import FastAPI, UploadFile, File, Form, HTTPException
+from fastapi import FastAPI, UploadFile, File, Form, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 import httpx
 from bs4 import BeautifulSoup
 
-app = FastAPI(title="Alcance Studio Intelligence API", version="5.5.0")
+app = FastAPI(title="Alcance Studio Intelligence API", version="5.6.0")
 app.add_middleware(CORSMiddleware, allow_origins=["https://alcancestudio.limavirtual.com.br", "https://lima-virtual-pro.github.io", "https://motoforce.github.io", "https://onsitelimavirtual.github.io"], allow_methods=["POST", "GET"], allow_headers=["*"])
+# Lote 2 (5.6.0): limite de requisições por IP (janela deslizante em memória).
+# Residual honesto: /metrics continua público por ID de campanha (rate limit
+# reduz abuso, mas quem conhece o ID ainda lê cliques/conversões/receita).
+# Token por campanha exige desenho com autenticação do dono — não fingir
+# proteção com segredo embutido no cliente público.
+import threading
+from collections import defaultdict, deque
+_RATE_LIMITS = {'analyze': (20, 600), 'metrics': (120, 600)}  # (máx, janela s)
+_rate_hits = defaultdict(deque)
+_rate_lock = threading.Lock()
+
+def _client_ip(request: Request) -> str:
+    forwarded = request.headers.get('x-forwarded-for', '')
+    if forwarded:
+        return forwarded.split(',')[0].strip()
+    return request.client.host if request.client else 'desconhecido'
+
+def enforce_rate_limit(request: Request, bucket: str) -> None:
+    limit, window = _RATE_LIMITS[bucket]
+    now = time.monotonic()
+    key = (bucket, _client_ip(request))
+    with _rate_lock:
+        hits = _rate_hits[key]
+        while hits and hits[0] <= now - window:
+            hits.popleft()
+        if len(hits) >= limit:
+            raise HTTPException(429, 'Muitas requisições. Aguarde alguns minutos e tente novamente.')
+        hits.append(now)
+
+@app.middleware('http')
+async def security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault('X-Content-Type-Options', 'nosniff')
+    response.headers.setdefault('X-Frame-Options', 'DENY')
+    response.headers.setdefault('Referrer-Policy', 'no-referrer')
+    response.headers.setdefault('Cache-Control', 'no-store')
+    return response
+
 MAX_ZIP = 50 * 1024 * 1024
 MAX_SITE = 2 * 1024 * 1024
 MAX_FILES = 250
@@ -291,10 +329,11 @@ def analyze(entries: list[dict], url: str|None, filenames: list[str]) -> dict:
     }
 
 @app.get('/health')
-def health(): return {'status':'ok','service':'Alcance Studio Intelligence API','version':'5.5.0','analysis':'evidence-based'}
+def health(): return {'status':'ok','service':'Alcance Studio Intelligence API','version':'5.6.0','analysis':'evidence-based'}
 
 @app.post('/api/analyze')
-async def analyze_product(site_url: str|None=Form(default=None), file: UploadFile|None=File(default=None)):
+async def analyze_product(request: Request, site_url: str|None=Form(default=None), file: UploadFile|None=File(default=None)):
+    enforce_rate_limit(request, 'analyze')
     if not site_url and not file: raise HTTPException(400,'Informe um endereço de site, envie um ZIP ou forneça ambos.')
     entries=[]; filenames=[]; final_url=None
     if site_url:
@@ -360,7 +399,8 @@ def conversion_webhook(payload: ConversionEvent, x_webhook_secret: str | None = 
     return {'ok': True, 'message': 'Conversão registrada (ou já processada).'}
 
 @app.get('/metrics/{campaign_id}')
-def campaign_metrics(campaign_id: str):
+def campaign_metrics(campaign_id: str, request: Request):
+    enforce_rate_limit(request, 'metrics')
     con = _db()
     row = con.execute("SELECT SUM(CASE WHEN event_type='click' THEN 1 ELSE 0 END), SUM(CASE WHEN event_type='conversion' THEN 1 ELSE 0 END), COALESCE(SUM(CASE WHEN event_type='conversion' THEN amount ELSE 0 END),0) FROM events WHERE campaign_id=?", (campaign_id,)).fetchone()
     con.close()
