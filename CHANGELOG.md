@@ -1,3 +1,9 @@
+## 5.6.1 — Correção de rolagem horizontal no celular
+
+- Barra superior reorganizada em telas estreitas: botão de conta, nome e avatar cabem na largura do aparelho; o selo de sessão, que repetia o texto do botão, sai da barra no celular.
+- Navegação, grades e cards com largura mínima zerada e trava contra rolagem horizontal da página; página do piloto com a mesma proteção.
+- Sem alteração de schema, RLS, contador ou conteúdo.
+
 ## 5.6.0 — Lote 2: isolamento e segurança
 
 - Schema e políticas de isolamento por usuário versionados em `supabase/` (com verificação somente leitura antes de aplicar) e botão "Excluir minha conta e dados".

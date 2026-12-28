@@ -1,4 +1,4 @@
-const CACHE = "alcance-studio-modulo-5.6.0";
+const CACHE = "alcance-studio-modulo-5.6.1";
 const ASSETS = [
   "./",
   "./index.html",

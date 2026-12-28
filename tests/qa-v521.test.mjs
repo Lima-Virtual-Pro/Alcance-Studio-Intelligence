@@ -19,12 +19,12 @@ test('scripts inline mantêm sintaxe JavaScript válida', () => {
   new Script(commercialSource);
 });
 
-test('versão 5.6.0 e módulo comercial estão identificados', () => {
-  assert.match(html, /5\.6\.0/);
+test('versão 5.6.1 e módulo comercial estão identificados', () => {
+  assert.match(html, /5\.6\.1/);
   assert.match(html, /alcance-commercial-workspace\.js/);
   assert.match(html, /Workspace comercial/);
   assert.match(html, /id="main-account-entry"/);
-  assert.match(html, /\.\/config\.js\?v=5\.6\.0/);
+  assert.match(html, /\.\/config\.js\?v=5\.6\.1/);
   assert.match(html, /window\.APP_CONFIG\?\.SUPABASE_URL/);
   assert.match(html, /id="auth-google"/);
 });
@@ -113,4 +113,11 @@ test('lote 2: CSP, exclusão de dados e biblioteca de nuvem fixada', () => {
   assert.match(moduleHtml, /Content-Security-Policy/);
   assert.match(moduleHtml, /@supabase\/supabase-js@2\.121\.0\//);
   assert.doesNotMatch(moduleHtml, /@supabase\/supabase-js@2\//);
+});
+
+test('celular sem rolagem horizontal: barra de conta cabe na tela', () => {
+  assert.match(html, /overflow-x:clip/);
+  assert.match(html, /#session-indicator\{display:none\}/);
+  assert.match(html, /\.nav-list\{width:100%;max-width:100%\}/);
+  assert.doesNotMatch(html, /max-width:calc\(100vw - 32px\)/);
 });
